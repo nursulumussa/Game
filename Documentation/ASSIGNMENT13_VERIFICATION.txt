@@ -250,3 +250,64 @@ Fresh practice does not unlock or finish the campaign
 Data timer shows retry without crashing
 No runtime errors during integration checks
 
+
+Final effects review: 42 assertions PASS after final visibility fixes.
+Original player flash remains visible before invulnerability blinking.
+Victory overlay: 160 vertices, cull=False, alpha=1, sorting order 50.
+Editor-before.png / Editor-after.png / Editor-win.png: actual Unity camera renders; not phone screenshots.
+Final effects checks:
+A13_PASS Shared effect assets exist
+A13_PASS The real Sprite Shader Graph compiles and exposes Flash Amount
+A13_PASS URP Volume has enabled bloom
+A13_PASS URP Volume has color adjustments
+A13_PASS URP Volume has vignette
+A13_PASS Hit stop is approximately 0.05 seconds
+A13_PASS Subtle shake and bounded 480-particle budget
+A13_PASS Effects and URP Volume start enabled
+A13_PASS Camera post-processing is enabled at runtime
+A13_PASS Exactly twelve reusable burst systems
+A13_PASS FPS counter measures unscaled rendered frames
+A13_PASS Juice manager survives scene changes
+A13_PASS Player uses the actual Shader Graph material
+A13_PASS Repeated hits reuse one shared material
+A13_PASS Repeated bursts cannot grow the system or particle budget
+A13_PASS Hit flash is driven by MaterialPropertyBlock
+A13_PASS Strong hit begins a controlled hit stop
+A13_PASS Strong hit camera displacement is bounded
+A13_PASS Camera shake restores its original position
+A13_PASS Hit stop automatically restores normal time
+A13_PASS Transient hit stop does not activate the music pause snapshot
+A13_PASS Opening Settings during hit stop keeps an intentional pause
+A13_PASS Settings still activates the existing audio Paused snapshot
+A13_PASS Closing Settings restores gameplay
+A13_PASS FX OFF disables post effects, bursts and hit stop
+A13_PASS FX OFF restores the original sprite material
+A13_PASS Real collision with authored ground triggers landing dust
+A13_PASS Actual coin pickup emits a pickup burst
+A13_PASS FX ON restores particles, shader and post-processing for comparison
+A13_PASS Actual victory scene triggers win particles
+A13_PASS Victory particles never intercept UI controls
+A13_PASS Victory particles produce a visible UI mesh above the original background
+A13_PASS The original three-enemy arena is retained
+A13_PASS Lethal bullet hit on an original enemy produces death particles
+A13_PASS Actual player damage leaves the shader flash visible before invulnerability blinking
+A13_PASS Disabling the effect manager cannot leave time frozen
+A13_PASS Re-enabling the effect manager restores its volume
+A13_PASS Application pause safely releases transient hit stop
+A13_PASS Player death displays a short burst before its original scene restart
+A13_PASS Death transition reloads the original scene and always restores time
+A13_PASS Persistent effects and audio survive death and scene changes
+A13_PASS No runtime errors during juice checks
+
+APK build: SUCCESS
+APK signature: verified with apksigner (v2)
+APK ZIP integrity: PASS
+Runtime juice/audio/save types and all six original scene indices detected in APK
+Compiled Shader Graph/material/Volume references: detected
+Package: com.DefaultCompany.urp_2d
+Version: 1.2 (code 3)
+Build: Development with Profiler connection support
+Minimum SDK: 25; target SDK: 36
+Architectures: arm64-v8a, armeabi-v7a
+APK bytes: 114198366
+APK SHA-256: f393c4fdcd4b80df38935f3fd730f694fb95b4e3387cf1cf0e6bf65bff872979
