@@ -37,6 +37,7 @@ public class PlayerController : MonoBehaviour
             grounded = false;
 
             AdventureAudio.Play(SoundEvent.Jump);
+            JuiceEffects.Emit(JuiceEvent.Jump,new Vector3(transform.position.x,GetComponent<Collider2D>().bounds.min.y+.03f,0));
         }
     }
 
@@ -54,6 +55,12 @@ public class PlayerController : MonoBehaviour
             move.x * Stats.moveSpeed,
             rb.linearVelocity.y
         );
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(collision.gameObject.CompareTag("GroundSurface") && collision.contactCount>0 && collision.GetContact(0).normal.y>.45f)
+            JuiceEffects.Emit(JuiceEvent.Landing,new Vector3(transform.position.x,GetComponent<Collider2D>().bounds.min.y+.03f,0));
     }
 
     void OnCollisionStay2D(Collision2D collision)

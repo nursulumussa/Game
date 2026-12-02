@@ -12,8 +12,9 @@ public class EnemyHealth2D : MonoBehaviour
         if (bullet == null || !other.name.StartsWith("Bullet")) return;
         other.enabled = false;
         AdventureAudio.Play(SoundEvent.Hit);
+        JuiceEffects.Hit(gameObject);
         currentHealth -= bullet.damage;
         Destroy(other.gameObject);
-        if (currentHealth <= 0) {AdventureAudio.Play(SoundEvent.Death);Destroy(gameObject);}
+        if (currentHealth <= 0) {AdventureAudio.Play(SoundEvent.Death);JuiceEffects.Emit(JuiceEvent.Death,JuiceEffects.Center(gameObject));Destroy(gameObject);}
     }
 }

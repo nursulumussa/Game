@@ -32,9 +32,10 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (invincible) return;
+        if (invincible || currentHealth<=0) return;
 
         AdventureAudio.Play(SoundEvent.Hit);
+        JuiceEffects.Hit(gameObject,true);
         currentHealth -= damage;
         UpdateHealthText();
 
@@ -44,9 +45,9 @@ public class PlayerHealth : MonoBehaviour
         {
             AdventureAudio.Play(SoundEvent.Death);
             AdventureAudio.Play(SoundEvent.Lose);
-            SceneManager.LoadScene(
-                SceneManager.GetActiveScene().name
-            );
+            invincible=true;
+            string scene=SceneManager.GetActiveScene().name;
+            if(!JuiceEffects.DeathTransition(gameObject,()=>SceneManager.LoadScene(scene)))SceneManager.LoadScene(scene);
         }
         else
         {
@@ -60,7 +61,7 @@ public class PlayerHealth : MonoBehaviour
 
         for (int i = 0; i < Stats.blinkCount; i++)
         {
-            if (sprite != null)
+            if (sprite != null && (!JuiceEffects.Active || i > 0))
             {
                 sprite.enabled = !sprite.enabled;
             }

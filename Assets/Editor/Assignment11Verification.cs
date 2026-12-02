@@ -269,7 +269,7 @@ public static class Assignment11Verification
         if(old=="MISSING"){if(File.Exists(SaveStore.PathForSave))File.Delete(SaveStore.PathForSave);}else File.WriteAllBytes(SaveStore.PathForSave,Convert.FromBase64String(old));
         int code=SessionState.GetInt(Prefix+"Exit",1);Debug.Log(code==0?"A11_EXISTING_PROJECT_ALL_TESTS_PASSED":"A11_EXISTING_PROJECT_TESTS_FAILED");
         if(code==0 && !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("MOUNTAIN_ADVENTURE_APK")))
-        {try{Assignment11Integration.BuildAndroid();}catch(Exception e){Debug.LogException(e);code=1;}}
+        {try{if(!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("MOUNTAIN_ADVENTURE_A13_APK")))Assignment13Setup.Build();else Assignment11Integration.BuildAndroid();}catch(Exception e){Debug.LogException(e);code=1;}}
         EditorApplication.Exit(code);
     }
 }

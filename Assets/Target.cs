@@ -7,6 +7,8 @@ public class Target : MonoBehaviour
     {
         if (other.gameObject.name.StartsWith("Bullet"))
         {
+            JuiceEffects.Hit(gameObject);
+            JuiceEffects.Emit(JuiceEvent.Death,JuiceEffects.Center(gameObject));
             Destroy(other.gameObject);
             Destroy(gameObject);
         }

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09fbb6860a95ee54e918f1e2c5b67112, type: 3}
+  m_Name: JuiceSettings
+  m_EditorClassIdentifier: Assembly-CSharp::JuiceSettings
+  flashMaterial: {fileID: 2100000, guid: 05abaef0c869dd945ab291be3f9e66d7, type: 2}
+  particleMaterial: {fileID: 2100000, guid: fb7ea5a06d597fc47847b97149223275, type: 2}
+  volumeProfile: {fileID: 11400000, guid: cc5af9e75dcc3b74395f1c634686f4fd, type: 2}
+  poolSize: 12
+  maxParticlesPerBurst: 40
+  flashSeconds: 0.12
+  hitStopSeconds: 0.05
+  shakeSeconds: 0.13
+  shakeDistance: 0.075
+  deathTransitionSeconds: 0.22
+  hitColor: {r: 1, g: 0.63, b: 0.15, a: 1}
+  pickupColor: {r: 1, g: 0.85, b: 0.12, a: 1}
+  deathColor: {r: 1, g: 0.32, b: 0.15, a: 1}
+  dustColor: {r: 0.75, g: 0.62, b: 0.4, a: 0.6}

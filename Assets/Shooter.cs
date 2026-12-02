@@ -27,6 +27,7 @@ public class Shooter : MonoBehaviour
         nextShot = Time.time + Stats.shotCooldown;
 
         AdventureAudio.Play(SoundEvent.Shot);
+        JuiceEffects.Emit(JuiceEvent.Shot,transform.position+Vector3.right*(direction*Stats.muzzleOffset));
 
         Vector3 spawnPosition = transform.position
             + new Vector3(direction * Stats.muzzleOffset, 0f, 0f);

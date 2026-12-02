@@ -16,6 +16,7 @@ public class BossHealth : MonoBehaviour
     public void TakeDamage(int damage)
     {
         AdventureAudio.Play(SoundEvent.Hit);
+        JuiceEffects.Hit(gameObject,true);
         currentHealth -= damage;
 
         Debug.Log("Boss HP: " + currentHealth);
@@ -25,7 +26,7 @@ public class BossHealth : MonoBehaviour
             Debug.Log("Boss defeated!");
             AdventureAudio.Play(SoundEvent.Death);
 
-            GameSession.Instance.BossDefeated();
+            if(!JuiceEffects.DeathTransition(gameObject,()=>GameSession.Instance.BossDefeated()))GameSession.Instance.BossDefeated();
         }
     }
 }

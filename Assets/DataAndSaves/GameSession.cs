@@ -34,6 +34,7 @@ public class GameSession : MonoBehaviour
         if(Config==null) {Debug.LogError("Run Mountain Adventure/Assignment 11/Prepare data first.");enabled=false;return;}
         Save=SaveStore.Load(SaveStore.PathForSave,Config,out var status);SaveStatus=status;
         AdventureAudio.Ensure();
+        JuiceEffects.Ensure();
         UI=gameObject.AddComponent<AdventureUI>();
         SceneManager.sceneLoaded+=Loaded;
     }

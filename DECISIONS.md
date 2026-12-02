@@ -25,3 +25,12 @@
 - 2026-11-25 — Replaced listener/source multiplication with exposed Master/Music/SFX mixer dB parameters. Put pause attenuation and lowpass on a child music group so snapshots do not overwrite saved Music volume.
 - 2026-11-25 — The first automated crossfade check exposed a scene-load stall consuming the whole transition. Limited per-frame fade advancement and changed verification to wait for the actual transition in slow batch mode; music decks persist across level loads.
 - 2026-11-25 — Sound integration checks cover real jump/shot calls, actual fall-trigger and lethal-damage restarts, three FSM warning entries, mixer routing, saved settings, crossfade overlap, track position, pause/resume and pitch variation. The existing campaign/save/FSM regression suite runs before the APK build. Physical-phone listening and restart results are separate from these automated checks.
+
+
+# Assignment 13 — decisions
+
+- 2026-12-03 — Integrated the juice pass into the existing Mountain Adventure rather than replacing scenes. Retained the Level1 → Level2 → Level3 → EnemyTrial campaign, current audio and JSON save schema.
+- 2026-12-03 — Used the URP Sprite Unlit Shader Graph template with an added Flash Amount interpolation. Chose a shared material and MaterialPropertyBlock; bounded bursts to twelve systems of forty particles each.
+- 2026-12-03 — Kept shake small and post-processing restrained so silhouettes, warnings and touch controls stay readable. Victory particles render through a non-interactive UI projection above the existing victory background.
+- 2026-12-03 — Separated transient hit-stop ownership from Settings pause and audio snapshots. Added unscaled recovery on normal timeout, scene change, disable and application pause; a short death presentation precedes the existing restart.
+- 2026-12-03 — Added FX ON/OFF and a measured FPS counter, automated comparisons and regression checks. Built a Profiler-capable Android APK; real phone FPS and connected-Profiler screenshots remain separate required evidence.

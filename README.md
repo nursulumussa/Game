@@ -1,10 +1,62 @@
 # Mountain Adventure
 
-Existing Unity 2D game, extended through Assignments 10–12. Unity 6000.3.24f1.
+Existing Unity 2D game, extended through Assignments 10–13. Unity 6000.3.24f1.
 Open `Assets/Scenes/MainMenu.unity` and press Play.
 Campaign: Level1 → Level2 → Level3 → EnemyTrial → WinScene.
 EnemyTrial also has an independent practice entry. All authored levels, mobile controls,
 enemy FSMs and JSON progress from Assignment 11 remain in use.
+
+## Assignment 13 — Juice Pass
+
+The existing six-scene campaign, authored geometry, controls, sound bank and JSON save
+schema are retained. Visual effects are added at runtime; no replacement levels are created.
+
+- Particles: hits, pickups, deaths, landing dust and victory; also jump dust and muzzle sparks.
+- A real URP Sprite Unlit Shader Graph (`Assets/Resources/JuicePass/HitFlash.shadergraph`)
+  samples the original sprite/tint, interpolates RGB towards white using `_FlashAmount`,
+  and leaves the sprite alpha unchanged. Characters share one material; hit values use
+  MaterialPropertyBlock rather than new material instances.
+- `JuiceSettings.asset` exposes the shared materials, Volume profile, pool size and timings.
+  Twelve reusable burst systems have at most 40 particles each (480 total).
+- A URP Volume applies restrained bloom (0.22 intensity, 1.2 threshold), contrast/saturation
+  adjustments and a 0.14 vignette. Existing camera and sprite settings are restored for FX OFF.
+- Strong hits add bounded camera shake and a 0.05-second hit stop. An unscaled timer owns
+  transient stops, releases them on scene load, disable and application pause, and never
+  overwrites an intentional Settings pause. Audio pause snapshots ignore transient hit stop.
+- Death has a short 0.22-second presentation before the original reload or boss transition.
+  Victory projects the real particle system through a non-interactive UI graphic so the
+  existing opaque victory background cannot hide the burst.
+- The top-left FX ON/OFF button supports before/after recording. The adjacent FPS counter
+  measures actual unscaled frame time; the 60 FPS target is a target, not a measured guarantee.
+  The comparison setting is session-only and does not change the existing JSON schema.
+
+Script map: gameplay hooks → JuiceEffects → pooled ParticleSystems, JuiceActor/JuiceFlash,
+JuiceCameraShake and the URP Volume. AdventureUI controls comparison and pause; AdventureAudio
+keeps its existing mixer, clips, crossfade and saved volume handling. JuiceWinParticles only
+renders actual victory particles above the background and has raycastTarget disabled.
+
+The Shader Graph starts from the installed Unity URP 2D Sprite Unlit template and adds the
+hit-flash interpolation. The package copyright/license notice is preserved in
+`Documentation/URP-ShaderGraph-template-license.txt` (Unity Companion License for
+Unity-dependent projects). The small circular spark texture is generated mathematically in
+Assignment13Setup; no third-party VFX textures or new audio files are imported.
+
+Editor menus: Mountain Adventure → Assignment 13 → Prepare juice assets / Build Android
+with Profiler support. Batch check: `-executeMethod Assignment13Verification.Run`. It checks
+actual event hooks, pooled materials, time recovery, pause/disable/reload interactions and
+before/after renders, then runs the existing sound, campaign and save regression suites.
+Verification restores the user's pre-test Editor save.
+
+The APK uses the existing package identifier, version 1.2 / code 3, ARM64 and ARMv7.
+It is a Development Build with autoconnect Profiler support so a real Android device can
+connect to Unity Profiler. Deep Profiling and script debugging are not enabled.
+
+**Phone proof is still required:** with FX ON, capture an actual on-device FPS screenshot
+showing 30+ FPS during play and a Profiler screenshot connected to that device during a busy
+moment. Desktop Editor renders and synthetic checks are not phone performance evidence.
+Submit the repository link, APK, both real screenshots and a 2–3 minute MP4 with English
+narration, side-by-side matching gameplay with FX OFF/ON, the five events, Shader Graph and
+script map. Do not claim phone measurements before taking them.
 
 ## Assignment 12 — Sound Pass
 

@@ -13,7 +13,7 @@ public class FallZone : MonoBehaviour
             string sceneName =
                 SceneManager.GetActiveScene().name;
 
-            SceneManager.LoadScene(sceneName);
+            if(!JuiceEffects.DeathTransition(other.gameObject,()=>SceneManager.LoadScene(sceneName)))SceneManager.LoadScene(sceneName);
         }
     }
 }

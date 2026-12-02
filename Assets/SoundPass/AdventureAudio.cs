@@ -74,7 +74,7 @@ public class AdventureAudio : MonoBehaviour
         Fade=Mathf.Min(1,Fade+Mathf.Min(Time.unscaledDeltaTime,0.05f)/Mathf.Max(0.01f,Bank.crossfadeSeconds));
         for(int i=0;i<2;i++)decks[i].volume=Mathf.Lerp(from[i],to[i],Mathf.SmoothStep(0,1,Fade));
         if(Fade<1 && decks[0].volume>.01f && decks[1].volume>.01f)CrossfadeOverlapFrames++;
-        bool paused=focusPaused || Time.timeScale==0;
+        bool paused=focusPaused || (Time.timeScale==0 && !JuiceEffects.IsTransientFreeze);
         if(paused!=IsPaused){IsPaused=paused;(paused?Bank.paused:Bank.normal).TransitionTo(Bank.snapshotSeconds);}
     }
     public static float Decibels(float linear)=>linear<=0.0001f?-80f:20f*Mathf.Log10(Mathf.Clamp01(linear));

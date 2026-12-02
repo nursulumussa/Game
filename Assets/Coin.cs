@@ -19,6 +19,7 @@ public class Coin : MonoBehaviour
                 counter.AddCoin();
 
                 AdventureAudio.Play(SoundEvent.Pickup);
+                JuiceEffects.Emit(JuiceEvent.Pickup,transform.position);
 
                 Destroy(gameObject);
             }

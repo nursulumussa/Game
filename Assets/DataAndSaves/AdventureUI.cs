@@ -10,6 +10,8 @@ public class AdventureUI : MonoBehaviour
     GameSession Session => GameSession.Instance;
     RectTransform root, content;GameObject modal;Text hud;Font font;
     string screen="home",returnScreen;
+    Text fxLabel,fpsLabel;float nextFPS;
+    public void RefreshEffectLabels(){if(fxLabel!=null)fxLabel.text=JuiceEffects.Active?"FX ON":"FX OFF";}
     void Awake()
     {
         font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -21,6 +23,10 @@ public class AdventureUI : MonoBehaviour
         badge.anchorMin=badge.anchorMax=new Vector2(0.5f,1);badge.sizeDelta=new Vector2(650,44);badge.anchoredPosition=new Vector2(0,-95);
         hud=Label(badge,"",Vector2.zero,new Vector2(630,40),20);
         var settings=Button(root,"Settings",new Vector2(-95,-95),new Vector2(160,48),ShowSettings);settings.anchorMin=settings.anchorMax=Vector2.one;
+        var fx=Button(root,"FX ON",new Vector2(90,-95),new Vector2(140,48),()=>JuiceEffects.Instance.SetEffects(!JuiceEffects.Instance.EffectsEnabled));
+        fx.anchorMin=fx.anchorMax=new Vector2(0,1);fxLabel=fx.GetComponentInChildren<Text>();
+        var fpsBadge=Panel(root,"FPS counter",new Color(.02f,.07f,.1f,.85f));fpsBadge.anchorMin=fpsBadge.anchorMax=new Vector2(0,1);fpsBadge.sizeDelta=new Vector2(170,32);fpsBadge.anchoredPosition=new Vector2(90,-138);
+        fpsLabel=Label(fpsBadge,"FPS --",Vector2.zero,new Vector2(170,32),20);
         modal=Panel(root,"Menu",new Color(0.03f,0.06f,0.12f,0.96f)).gameObject;
         content=Panel(modal.transform,"Content",Color.clear);content.anchorMin=content.anchorMax=new Vector2(0.5f,0.5f);content.sizeDelta=new Vector2(680,650);content.anchoredPosition=Vector2.zero;
         modal.SetActive(false);
@@ -28,6 +34,11 @@ public class AdventureUI : MonoBehaviour
     void Update()
     {
         FitSafeArea();
+        if(JuiceEffects.Instance!=null)
+        {
+            RefreshEffectLabels();
+            if(Time.unscaledTime>=nextFPS){nextFPS=Time.unscaledTime+.25f;fpsLabel.text="FPS "+JuiceEffects.Instance.MeasuredFPS.ToString("0");}
+        }
         if(Session.Level!=null && screen=="game")
         {
             string goal=Session.Level.goal==LevelGoal.Boss?"DEFEAT THE BOSS":"Coins "+Session.Coins+"/"+Session.Level.requiredCoins;
@@ -42,12 +53,12 @@ public class AdventureUI : MonoBehaviour
     void EnsureEvents() {if(FindFirstObjectByType<EventSystem>()==null)new GameObject("EventSystem",typeof(EventSystem),typeof(InputSystemUIInputModule));}
     void Clear(string state,string title)
     {
-        EnsureEvents();screen=state;modal.SetActive(true);hud.text="";hud.transform.parent.gameObject.SetActive(false);Time.timeScale=Session.Level!=null?0:1;
+        JuiceEffects.SetPaused(Session.Level!=null);EnsureEvents();screen=state;modal.SetActive(true);hud.text="";hud.transform.parent.gameObject.SetActive(false);Time.timeScale=Session.Level!=null?0:1;
         foreach(Transform child in content){child.gameObject.SetActive(false);Destroy(child.gameObject);}
         Label(content,title,new Vector2(0,275),new Vector2(650,55),32);
     }
-    public void ShowHome() {EnsureEvents();screen="home";modal.SetActive(false);hud.text="";hud.transform.parent.gameObject.SetActive(false);Time.timeScale=1;}
-    public void ShowGame() {EnsureEvents();screen="game";modal.SetActive(false);hud.transform.parent.gameObject.SetActive(true);Time.timeScale=1;}
+    public void ShowHome() {JuiceEffects.SetPaused(false);EnsureEvents();screen="home";modal.SetActive(false);hud.text="";hud.transform.parent.gameObject.SetActive(false);Time.timeScale=1;}
+    public void ShowGame() {JuiceEffects.SetPaused(false);EnsureEvents();screen="game";modal.SetActive(false);hud.transform.parent.gameObject.SetActive(true);Time.timeScale=1;}
     public void ShowLevels()
     {
         Clear("levels","MOUNTAIN ADVENTURE / LEVELS");

@@ -11,6 +11,7 @@ public class HealthPickup : MonoBehaviour
         {
             player.Heal(GameData.Current.items.healAmount);
             AdventureAudio.Play(SoundEvent.Pickup);
+            JuiceEffects.Emit(JuiceEvent.Pickup,transform.position);
             Destroy(gameObject);
         }
     }
