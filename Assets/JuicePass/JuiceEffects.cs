@@ -46,7 +46,7 @@ public class JuiceEffects : MonoBehaviour
         var overlay=new GameObject("Victory particle overlay",typeof(Canvas),typeof(UnityEngine.UI.CanvasScaler));overlay.transform.SetParent(transform);
         var canvas=overlay.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=50;
         var scaler=overlay.GetComponent<UnityEngine.UI.CanvasScaler>();scaler.uiScaleMode=UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1280,720);
-        var graphic=new GameObject("Victory particles",typeof(RectTransform),typeof(JuiceWinParticles));graphic.transform.SetParent(overlay.transform,false);
+        var graphic=new GameObject("Victory particles",typeof(RectTransform),typeof(CanvasRenderer),typeof(JuiceWinParticles));graphic.transform.SetParent(overlay.transform,false);
         winOverlay=graphic.GetComponent<JuiceWinParticles>();var rect=graphic.GetComponent<RectTransform>();rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;rect.offsetMin=rect.offsetMax=Vector2.zero;winOverlay.raycastTarget=false;
         SceneManager.sceneLoaded+=Loaded;
     }

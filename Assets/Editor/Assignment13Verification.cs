@@ -69,9 +69,9 @@ public static class Assignment13Verification
             Canvas.ForceUpdateCanvases();
             if(name=="Editor-win")
             {
-                var graphic=JuiceEffects.Instance.GetComponentInChildren<JuiceWinParticles>();var mesh=new Mesh();graphic.canvasRenderer.GetMesh(mesh);
+                var graphic=JuiceEffects.Instance.GetComponentInChildren<JuiceWinParticles>();var mesh=graphic.canvasRenderer.GetMesh();
                 Debug.Log("A13_WIN_UI_MESH vertices="+mesh.vertexCount+" bounds="+mesh.bounds+" cull="+graphic.canvasRenderer.cull+" alpha="+graphic.canvasRenderer.GetInheritedAlpha()+" order="+graphic.canvas.sortingOrder);
-                Check(mesh.vertexCount>0,"Victory particles produce a visible UI mesh above the original background");UnityEngine.Object.DestroyImmediate(mesh);
+                Check(mesh.vertexCount>0,"Victory particles produce a visible UI mesh above the original background");
             }
             RenderPipeline.SubmitRenderRequest(camera,new RenderPipeline.StandardRequest{destination=target});
             RenderTexture.active=target;image=new Texture2D(1280,720,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,1280,720),0,0);image.Apply();
