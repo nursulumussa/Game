@@ -32,11 +32,7 @@ public class Shooter : MonoBehaviour
         Vector3 spawnPosition = transform.position
             + new Vector3(direction * Stats.muzzleOffset, 0f, 0f);
 
-        GameObject bullet = Instantiate(
-            bulletPrefab,
-            spawnPosition,
-            Quaternion.identity
-        );
+        GameObject bullet = ProjectilePool.Spawn(bulletPrefab, spawnPosition, Quaternion.identity, Stats.bulletLifetime);
 
         Rigidbody2D bulletRb = bullet.GetComponent<Rigidbody2D>();
         if (bulletRb == null) bulletRb = bullet.AddComponent<Rigidbody2D>();
@@ -45,6 +41,6 @@ public class Shooter : MonoBehaviour
         bulletRb.linearVelocity =
             Vector2.right * direction * Stats.bulletSpeed;
 
-        Destroy(bullet, Stats.bulletLifetime);
+
     }
 }

@@ -33,6 +33,9 @@ public class GameSession : MonoBehaviour
         Instance=this;DontDestroyOnLoad(gameObject);Config=GameData.Current;
         if(Config==null) {Debug.LogError("Run Mountain Adventure/Assignment 11/Prepare data first.");enabled=false;return;}
         Save=SaveStore.Load(SaveStore.PathForSave,Config,out var status);SaveStatus=status;
+        Language.Load(Save.settings.language);
+        ReleaseAds.Ensure();
+        gameObject.AddComponent<ReleasePresentation>();
         AdventureAudio.Ensure();
         JuiceEffects.Ensure();
         UI=gameObject.AddComponent<AdventureUI>();
@@ -76,10 +79,11 @@ public class GameSession : MonoBehaviour
     {
         if(!CanEnterFinale)return;
         Save.campaignTrialPending=!Save.campaignCompleted;
-        Persist();LoadTrial(true);
+        Persist();ReleaseAds.Instance.BetweenLevels(()=>LoadTrial(true));
     }
     public void Retry() {if(Level!=null){Time.timeScale=1;SceneManager.LoadScene(Level.sceneName);}}
     public void Menu() {Persist();Time.timeScale=1;SceneManager.LoadScene(Config.menuScene);}
+    public void AddRewardTime(float seconds) {if(Playing)Remaining+=Mathf.Clamp(seconds,0,ReleaseSettings.Current.rewardedSeconds);}
     public void AddCoins(int value) {if(Playing)Coins+=value;}
     public void BossDefeated()
     {
@@ -109,7 +113,7 @@ public class GameSession : MonoBehaviour
             ContinueFinalTrial();return;
         }
         Persist();
-        if(next!=null && Save.unlockedLevels.Contains(next.id))StartLevel(next.id);
+        if(next!=null && Save.unlockedLevels.Contains(next.id))ReleaseAds.Instance.BetweenLevels(()=>StartLevel(next.id));
         else {Time.timeScale=1;SceneManager.LoadScene(Config.winScene);}
     }
     public void Persist()
@@ -126,7 +130,7 @@ public class GameSession : MonoBehaviour
     {
         if(AdventureAudio.Instance!=null)AdventureAudio.Instance.Apply(Save.settings);
     }
-    public void ResetProgress() {Save=SaveStore.Defaults(Config);Persist();ApplyAudio();Menu();}
+    public void ResetProgress() {Save=SaveStore.Defaults(Config);Language.Load(Save.settings.language);Persist();ApplyAudio();Menu();}
     void OnApplicationPause(bool paused) {if(paused)Persist();}
     void OnApplicationFocus(bool focused) {if(!focused)Persist();}
     void OnApplicationQuit() {Persist();}

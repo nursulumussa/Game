@@ -19,11 +19,11 @@ public class BulletDamage : MonoBehaviour
         if (boss != null)
         {
             boss.TakeDamage(damage);
-            Destroy(gameObject);
+            ProjectilePool.Despawn(gameObject);
         }
         else if ((blockingLayers.value & (1 << other.gameObject.layer)) != 0)
         {
-            Destroy(gameObject);
+            ProjectilePool.Despawn(gameObject);
         }
     }
 }

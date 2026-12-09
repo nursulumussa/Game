@@ -9,7 +9,7 @@ public class Target : MonoBehaviour
         {
             JuiceEffects.Hit(gameObject);
             JuiceEffects.Emit(JuiceEvent.Death,JuiceEffects.Center(gameObject));
-            Destroy(other.gameObject);
+            ProjectilePool.Despawn(other.gameObject);
             Destroy(gameObject);
         }
     }

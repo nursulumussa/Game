@@ -8,6 +8,6 @@ public class CoinCounter : MonoBehaviour
     public void AddCoin() {GameSession.Instance.AddCoins(GameData.Current.items.coinValue);UpdateText();}
     public void UpdateText()
     {
-        if(coinText!=null)coinText.text="Coins: "+GameSession.Instance.Coins+(GameSession.Instance.Level!=null && GameSession.Instance.Level.requiredCoins>0?" / "+GameSession.Instance.Level.requiredCoins:"");
+        if(coinText!=null)coinText.text=Language.T("Coins:")+" "+GameSession.Instance.Coins+(GameSession.Instance.Level!=null && GameSession.Instance.Level.requiredCoins>0?" / "+GameSession.Instance.Level.requiredCoins:"");
     }
 }

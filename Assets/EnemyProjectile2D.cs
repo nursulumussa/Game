@@ -20,10 +20,10 @@ public class EnemyProjectile2D : MonoBehaviour
     void Update()
     {
         if (!launched || Time.timeScale == 0) return;
-        if (Time.time >= expires || gameCamera == null) { Destroy(gameObject); return; }
+        if (Time.time >= expires || gameCamera == null) { ProjectilePool.Despawn(gameObject); return; }
         Vector3 v = gameCamera.WorldToViewportPoint(transform.position);
         if (v.z <= 0f || v.x <= screenMargin || v.x >= 1f - screenMargin || v.y <= screenMargin || v.y >= 1f - screenMargin)
-        { Destroy(gameObject); return; }
+        { ProjectilePool.Despawn(gameObject); return; }
         float step = speed * Time.deltaTime;
         ContactFilter2D filter = new ContactFilter2D(); filter.SetLayerMask(mask); filter.useTriggers = true;
         int count = Physics2D.CircleCast(transform.position, radius, direction, filter, hits, step);
@@ -37,7 +37,7 @@ public class EnemyProjectile2D : MonoBehaviour
                     && playerView.y > screenMargin && playerView.y < 1f - screenMargin)
                     target.TakeDamage(damage);
             }
-            Destroy(gameObject); return;
+            ProjectilePool.Despawn(gameObject); return;
         }
         transform.position += (Vector3)(direction * step);
     }

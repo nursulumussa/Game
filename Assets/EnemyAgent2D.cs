@@ -121,11 +121,12 @@ public abstract class EnemyAgent2D : MonoBehaviour
     }
     protected void Enter(string label)
     {
-        stateTime = 0f; shownState = label; if (stateText != null) stateText.text = label;
+        stateTime = 0f; shownState = label; if (stateText != null) stateText.text = Language.T(label);
         if(label.EndsWith("WindUp") || label.EndsWith("Aim"))
             AdventureAudio.Play(this is EnemyShooter2D?SoundEvent.ShooterWindup:this is EnemyCharger2D?SoundEvent.ChargerWindup:SoundEvent.GuardWindup);
         else if(label.EndsWith("Attack") || label.EndsWith("Shoot") || label.EndsWith("Dash"))AdventureAudio.Play(SoundEvent.EnemyAttack);
     }
+    public void RefreshStateLabel(){if(stateText!=null && shownState!=null)stateText.text=Language.T(shownState);}
     protected void Tick(bool warning)
     {
         stateTime += Time.deltaTime;
@@ -133,7 +134,7 @@ public abstract class EnemyAgent2D : MonoBehaviour
         for (int i = 0; i < sprites.Length; i++)
             if (sprites[i] != null) sprites[i].color = Color.Lerp(colors[i], warningColor, amount);
         if (stateText != null)
-        { stateText.text = warning ? shownState + " !" : shownState; stateText.color = warning ? warningColor : labelColor; }
+        { stateText.text = Language.T(warning ? shownState + " !" : shownState); stateText.color = warning ? warningColor : labelColor; }
     }
     protected virtual void OnDrawGizmosSelected()
     {

@@ -10,11 +10,11 @@ public class AdventureUI : MonoBehaviour
     GameSession Session => GameSession.Instance;
     RectTransform root, content;GameObject modal;Text hud;Font font;
     string screen="home",returnScreen;
-    Text fxLabel,fpsLabel;float nextFPS;
-    public void RefreshEffectLabels(){if(fxLabel!=null)fxLabel.text=JuiceEffects.Active?"FX ON":"FX OFF";}
+    Text fxLabel,fpsLabel,statusLabel;Button rewardButton;float nextFPS;
+    public void RefreshEffectLabels(){if(fxLabel!=null)fxLabel.text=JuiceEffects.Active?Language.T("FX ON"):Language.T("FX OFF");}
     void Awake()
     {
-        font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        font=Language.Font;
         var go=new GameObject("Progress and settings UI",typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));go.transform.SetParent(transform);
         var canvas=go.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=100;
         var scaler=go.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1280,720);scaler.matchWidthOrHeight=0.5f;
@@ -34,6 +34,11 @@ public class AdventureUI : MonoBehaviour
     void Update()
     {
         FitSafeArea();
+        if(screen=="settings" && statusLabel!=null && ReleaseAds.Instance!=null)
+        {
+            statusLabel.text=Language.T(Session.SaveStatus)+"  |  "+Language.T(ReleaseAds.Instance.Status);
+            if(rewardButton!=null)rewardButton.interactable=ReleaseAds.Instance.RewardReady;
+        }
         if(JuiceEffects.Instance!=null)
         {
             RefreshEffectLabels();
@@ -42,7 +47,7 @@ public class AdventureUI : MonoBehaviour
         if(Session.Level!=null && screen=="game")
         {
             string goal=Session.Level.goal==LevelGoal.Boss?"DEFEAT THE BOSS":"Coins "+Session.Coins+"/"+Session.Level.requiredCoins;
-            hud.text=(Session.IsCampaignTrial?"FINALE / ":"")+Session.Level.displayName+"  |  "+goal+"  |  "+Mathf.CeilToInt(Session.Remaining)+" s";
+            hud.text=Language.T((Session.IsCampaignTrial?"FINALE / ":"")+Session.Level.displayName+"  |  "+goal+"  |  "+Mathf.CeilToInt(Session.Remaining)+" s");
         }
     }
     void FitSafeArea()
@@ -55,7 +60,7 @@ public class AdventureUI : MonoBehaviour
     {
         JuiceEffects.SetPaused(Session.Level!=null);EnsureEvents();screen=state;modal.SetActive(true);hud.text="";hud.transform.parent.gameObject.SetActive(false);Time.timeScale=Session.Level!=null?0:1;
         foreach(Transform child in content){child.gameObject.SetActive(false);Destroy(child.gameObject);}
-        Label(content,title,new Vector2(0,275),new Vector2(650,55),32);
+        Label(content,title,new Vector2(0,285),new Vector2(650,55),32);
     }
     public void ShowHome() {JuiceEffects.SetPaused(false);EnsureEvents();screen="home";modal.SetActive(false);hud.text="";hud.transform.parent.gameObject.SetActive(false);Time.timeScale=1;}
     public void ShowGame() {JuiceEffects.SetPaused(false);EnsureEvents();screen="game";modal.SetActive(false);hud.transform.parent.gameObject.SetActive(true);Time.timeScale=1;}
@@ -85,12 +90,17 @@ public class AdventureUI : MonoBehaviour
         if(screen!="settings" && screen!="confirm")returnScreen=screen;
         Clear("settings","SETTINGS");
         var saved=Session.Save.settings;Slider master=null,music=null,sfx=null;
-        master=VolumeSlider("Master",170,saved.master);music=VolumeSlider("Music",70,saved.music);sfx=VolumeSlider("Sound effects",-30,saved.sfx);
+        master=VolumeSlider("Master",190,saved.master);music=VolumeSlider("Music",110,saved.music);sfx=VolumeSlider("Sound effects",30,saved.sfx);
+        Button(content,"KZ",new Vector2(-165,-65),new Vector2(140,48),()=>{Language.Set("kz");ShowSettings();});
+        Button(content,"RU",new Vector2(0,-65),new Vector2(140,48),()=>{Language.Set("ru");ShowSettings();});
+        Button(content,"EN",new Vector2(165,-65),new Vector2(140,48),()=>{Language.Set("en");ShowSettings();});
+        rewardButton=null;if(Session.Playing)rewardButton=Button(content,"Watch ad: +30 seconds",new Vector2(0,-125),new Vector2(550,48),()=>ReleaseAds.Instance.WatchReward()).GetComponent<Button>();
+        Button(content,"Privacy policy",new Vector2(0,-185),new Vector2(550,48),()=>Application.OpenURL(ReleaseAds.PrivacyUrl));
         UnityAction<float> changed=_=>Session.Settings(master.value,music.value,sfx.value);
         master.onValueChanged.AddListener(changed);music.onValueChanged.AddListener(changed);sfx.onValueChanged.AddListener(changed);
-        Button(content,"Reset progress",new Vector2(0,-135),new Vector2(550,56),ConfirmReset);
-        Button(content,"Back",new Vector2(0,-210),new Vector2(250,52),Back);
-        Label(content,Session.SaveStatus,new Vector2(0,-280),new Vector2(650,42),17);
+        Button(content,"Reset progress",new Vector2(-145,-245),new Vector2(260,48),ConfirmReset);
+        Button(content,"Back",new Vector2(145,-245),new Vector2(260,48),Back);
+        statusLabel=Label(content,Session.SaveStatus,new Vector2(0,-300),new Vector2(650,42),17);
     }
     void ConfirmReset()
     {
@@ -115,7 +125,8 @@ public class AdventureUI : MonoBehaviour
     Text Label(Transform parent,string text,Vector2 position,Vector2 size,int fontSize)
     {
         var go=new GameObject("Label",typeof(RectTransform),typeof(Text));go.transform.SetParent(parent,false);
-        var label=go.GetComponent<Text>();label.font=font;label.text=text;label.fontSize=fontSize;label.alignment=TextAnchor.MiddleCenter;label.color=Color.white;label.raycastTarget=false;
+        var label=go.GetComponent<Text>();label.font=font;label.text=Language.T(text);label.fontSize=fontSize;label.alignment=TextAnchor.MiddleCenter;label.color=Color.white;label.raycastTarget=false;
+        var localized=go.AddComponent<LocalizedLabel>();localized.Source=text;localized.Refresh();
         label.rectTransform.sizeDelta=size;label.rectTransform.anchoredPosition=position;return label;
     }
     RectTransform Button(Transform parent,string text,Vector2 pos,Vector2 size,UnityAction action)
@@ -132,7 +143,7 @@ public class AdventureUI : MonoBehaviour
         var handle=Panel(background,"Handle",new Color(1,0.6f,0.2f));handle.sizeDelta=new Vector2(32,15);
         var slider=background.gameObject.AddComponent<Slider>();slider.handleRect=handle;slider.targetGraphic=handle.GetComponent<Image>();slider.direction=Slider.Direction.LeftToRight;slider.value=value;
         var readout=Label(content,"",new Vector2(200,y+30),new Vector2(130,35),18);
-        UnityAction<float> display=v=>readout.text=v<=0.0001f?"Mute":AdventureAudio.Decibels(v).ToString("0.0")+" dB";
+        UnityAction<float> display=v=>readout.text=v<=0.0001f?Language.T("Mute"):AdventureAudio.Decibels(v).ToString("0.0")+" dB";
         display(value);slider.onValueChanged.AddListener(display);return slider;
     }
 }

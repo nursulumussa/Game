@@ -43,7 +43,8 @@ public class EnemyTrialSession : MonoBehaviour
         PlaceCounter(template, true);
         TMP_Text title = Instantiate(template, template.transform.parent);
         title.name = "TrialObjective";
-        title.text = "ENEMY TRAIL  /  TRY " + attempts + "\n" + objective;
+        title.text = Language.T("ENEMY TRAIL  /  TRY ") + attempts + "\n" + Language.T(objective);
+        var translation=title.gameObject.AddComponent<LocalizedLabel>();translation.Source="ENEMY TRAIL  /  TRY "+attempts+"\n"+objective;translation.Refresh();
         title.fontSize = hudFontSize;
         title.enableAutoSizing = false;
         title.alignment = TextAlignmentOptions.Top;

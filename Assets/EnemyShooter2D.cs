@@ -60,7 +60,7 @@ public class EnemyShooter2D : EnemyAgent2D
             case State.Shoot:
                 if (AttackAllowed && HasLineOfSight(false) && projectilePrefab != null)
                 {
-                    EnemyProjectile2D shot = Instantiate(projectilePrefab, muzzle.position, Quaternion.identity);
+                    EnemyProjectile2D shot = ProjectilePool.Spawn(projectilePrefab.gameObject, muzzle.position, Quaternion.identity, projectileLifetime).GetComponent<EnemyProjectile2D>();
                     shot.Launch(lockedDirection, projectileSpeed, projectileLifetime, damage, sightMask, gameCamera, screenMargin);
                 }
                 Set(State.Cooldown);

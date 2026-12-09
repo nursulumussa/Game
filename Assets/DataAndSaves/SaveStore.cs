@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Collections.Generic;
 using UnityEngine;
-[Serializable] public class SavedSettings { public float master, music, sfx; }
+[Serializable] public class SavedSettings { public float master, music, sfx; public string language; }
 [Serializable] public class SaveData {
     public string format;
     public int version, bestScore, lastLevel;
@@ -15,7 +15,7 @@ public static class SaveStore {
     public static SaveData Defaults(GameData config) => new SaveData {
         format="MountainAdventure", version=1, lastLevel=config.levels[0].id,
         unlockedLevels=new List<int>{config.levels[0].id}, completedLevels=new List<int>(),
-        settings=new SavedSettings {master=config.defaultMaster,music=config.defaultMusic,sfx=config.defaultSfx}
+        settings=new SavedSettings {language="en",master=config.defaultMaster,music=config.defaultMusic,sfx=config.defaultSfx}
     };
     public static SaveData Load(string path, GameData config, out string status) {
         try {
