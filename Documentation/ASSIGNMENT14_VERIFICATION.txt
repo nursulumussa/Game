@@ -1,0 +1,56 @@
+Mountain Adventure - Assignment 14-15 verification
+Final release checks: 40
+Existing effects checks: 42
+Existing audio checks: 74
+Existing campaign/save/FSM checks: 118
+All listed suites PASS. The final UI review follows the full regression run.
+Original scene, balance, sound and audio files unchanged byte for byte: 84
+Existing JSON save restored byte for byte: True
+A14_EDITOR_POOL_SAMPLE 100 warmed spawn/release calls; allocated bytes=0; Editor only, not device Profiler evidence
+Public privacy policy verified HTTP 200.
+Store PDF: 6 pages, rendered and visually inspected. Icon: 512x512. Feature graphic: 1024x500.
+Name <=30 and short descriptions <=80 characters for EN/RU/KZ.
+Not performed: native Android ad recordings, two-phone FPS measurements/clips, connected-device Profiler before/after, student narration video, Play Store publication.
+The original gameplay backgrounds have visible third-party watermarks; commercial art rights are not verified.
+
+FINAL RELEASE ASSERTIONS:
+A14_PASS One persistent official SDK ad manager exists
+A14_PASS Only Google sample ad unit IDs are configured
+A14_PASS Bundled font contains Kazakh character ә
+A14_PASS Bundled font contains Kazakh character ғ
+A14_PASS Bundled font contains Kazakh character қ
+A14_PASS Bundled font contains Kazakh character ң
+A14_PASS Bundled font contains Kazakh character ө
+A14_PASS Bundled font contains Kazakh character ұ
+A14_PASS Bundled font contains Kazakh character ү
+A14_PASS Bundled font contains Kazakh character һ
+A14_PASS Bundled font contains Kazakh character і
+A14_PASS Bundled font contains Kazakh character Ә
+A14_PASS Bundled font contains Kazakh character Ғ
+A14_PASS Bundled font contains Kazakh character Қ
+A14_PASS Bundled font contains Kazakh character Ң
+A14_PASS Bundled font contains Kazakh character Ө
+A14_PASS Bundled font contains Kazakh character Ұ
+A14_PASS Bundled font contains Kazakh character Ү
+A14_PASS Bundled font contains Kazakh character Һ
+A14_PASS Bundled font contains Kazakh character І
+A14_PASS Closing without reward callback grants nothing
+A14_PASS A reward ticket grants once even with duplicate callbacks
+A14_PASS Kazakh interface dictionary loads
+A14_PASS Russian interface dictionary loads
+A14_PASS English remains available
+A14_PASS Original first level still loads
+A14_PASS Localized Settings retains gameplay pause
+A14_PASS Localized UI resumes gameplay
+A14_PASS ObjectPool reuses the same projectile instance
+A14_PASS Reused projectile colliders reset correctly
+A14_PASS Repeated release cannot duplicate a pool entry
+A14_PASS One hundred warmed shots create no new projectile objects
+A14_PASS Original second level still loads
+A14_PASS Original third level still loads
+A14_PASS All three original enemy FSMs remain present
+A14_PASS Existing audio and effects remain active
+A14_PASS Unavailable rewarded ad gives no bonus
+A14_PASS Unavailable interstitial never blocks level progression
+A14_PASS Language and old volume settings survive JSON reload
+A14_PASS No runtime errors during release integration checks
