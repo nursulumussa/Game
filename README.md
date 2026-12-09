@@ -1,10 +1,21 @@
 # Mountain Adventure
 
-Existing Unity 2D game, extended through Assignments 10–13. Unity 6000.3.24f1.
+Existing Unity 2D game, extended through Assignments 10-15. Unity 6000.3.24f1.
 Open `Assets/Scenes/MainMenu.unity` and press Play.
 Campaign: Level1 → Level2 → Level3 → EnemyTrial → WinScene.
 EnemyTrial also has an independent practice entry. All authored levels, mobile controls,
 enemy FSMs and JSON progress from Assignment 11 remain in use.
+
+## Assignment 14-15 - Release Sprint
+
+Adds official Google Mobile Ads sample advertisements, reusable projectile ObjectPools,
+English/Russian/Kazakh UI and saved language selection. Original levels, audio and JSON
+progress remain. See [Release notes](Documentation/ASSIGNMENT14_RELEASE.md),
+[Privacy policy](Documentation/PRIVACY.md) and [Script map](Documentation/Release-script-map.svg).
+Signed AAB and compatible development APK are built separately. A separate baseline APK
+supports real before/after Profiler comparison. Two-phone performance and native ad
+evidence remain manual checks; Editor previews are not phone screenshots. No store
+publication is performed.
 
 ## Assignment 13 — Juice Pass
 

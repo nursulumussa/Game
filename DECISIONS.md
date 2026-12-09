@@ -34,3 +34,12 @@
 - 2026-12-03 — Kept shake small and post-processing restrained so silhouettes, warnings and touch controls stay readable. Victory particles render through a non-interactive UI projection above the existing victory background.
 - 2026-12-03 — Separated transient hit-stop ownership from Settings pause and audio snapshots. Added unscaled recovery on normal timeout, scene change, disable and application pause; a short death presentation precedes the existing restart.
 - 2026-12-03 — Added FX ON/OFF and a measured FPS counter, automated comparisons and regression checks. Built a Profiler-capable Android APK; real phone FPS and connected-Profiler screenshots remain separate required evidence.
+
+
+# Assignment 14-15 - decisions
+
+- 2026-12-10 - Extended the existing Mountain Adventure campaign, sound and JSON system for release preparation. Added only a language field to saved settings, with English fallback for old saves.
+- 2026-12-10 - The latest ad SDK could not resolve its dependency manager; pinned official Google Mobile Ads Unity 11.5.0 with EDM 1.2.187. Used only Google sample IDs, rewarded callback ownership, menu-only banner and a real-time 180-second interstitial gate.
+- 2026-12-10 - Replaced repeated player/enemy projectile creation with ObjectPool, reset colliders and made release idempotent. Kept the existing particle pool and collected a separately labelled Editor allocation sample.
+- 2026-12-10 - Screenshot review found untranslated bitmap JUMP/FIRE labels and stale objective text after switching languages. Added live translated labels, immediate state/objective refresh and a Noto Sans font with checked Kazakh characters.
+- 2026-12-10 - Prepared a private-key ARM64 AAB and a previous-certificate development APK so installed test progress can be retained. Store draft/screenshots are Editor previews; real ads, two-phone FPS and Profiler evidence are not claimed before testing.
