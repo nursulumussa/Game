@@ -43,3 +43,5 @@
 - 2026-12-10 - Replaced repeated player/enemy projectile creation with ObjectPool, reset colliders and made release idempotent. Kept the existing particle pool and collected a separately labelled Editor allocation sample.
 - 2026-12-10 - Screenshot review found untranslated bitmap JUMP/FIRE labels and stale objective text after switching languages. Added live translated labels, immediate state/objective refresh and a Noto Sans font with checked Kazakh characters.
 - 2026-12-10 - Prepared a private-key ARM64 AAB and a previous-certificate development APK so installed test progress can be retained. Store draft/screenshots are Editor previews; real ads, two-phone FPS and Profiler evidence are not claimed before testing.
+
+- 2026-12-10 - At the student's request, used the new cover illustration for MainMenu. Kept separate PLAY/QUIT callbacks and translations, used aspect-preserving fit to retain the title, and verified real PLAY navigation before rebuilding.

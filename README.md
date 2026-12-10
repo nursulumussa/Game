@@ -6,6 +6,10 @@ Campaign: Level1 → Level2 → Level3 → EnemyTrial → WinScene.
 EnemyTrial also has an independent practice entry. All authored levels, mobile controls,
 enemy FSMs and JSON progress from Assignment 11 remain in use.
 
+Main menu cover: `Assets/Art/MenuCover-v2.png`. MainMenu uses the new illustration
+with aspect-preserving fit; PLAY and QUIT remain independent localized UI buttons.
+Original artwork files are retained.
+
 ## Assignment 14-15 - Release Sprint
 
 Adds official Google Mobile Ads sample advertisements, reusable projectile ObjectPools,

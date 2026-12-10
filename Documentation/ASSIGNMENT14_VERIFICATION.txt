@@ -4,7 +4,7 @@ Existing effects checks: 42
 Existing audio checks: 74
 Existing campaign/save/FSM checks: 118
 All listed suites PASS. The final UI review follows the full regression run.
-Original scene, balance, sound and audio files unchanged byte for byte: 84
+At the original release integration check, 84 scene/balance/sound files were unchanged. The later user-requested menu-cover update intentionally changes MainMenu.unity only.
 Existing JSON save restored byte for byte: True
 A14_EDITOR_POOL_SAMPLE 100 warmed spawn/release calls; allocated bytes=0; Editor only, not device Profiler evidence
 Public privacy policy verified HTTP 200.
@@ -54,3 +54,5 @@ A14_PASS Unavailable rewarded ad gives no bonus
 A14_PASS Unavailable interstitial never blocks level progression
 A14_PASS Language and old volume settings survive JSON reload
 A14_PASS No runtime errors during release integration checks
+
+MENU COVER UPDATE: new Art/MenuCover-v2.png assigned to MainMenu. PLAY and QUIT remain independent localized buttons with their original callbacks. Real PLAY navigation and menu renders in EN/RU/KZ passed. Gameplay scenes, audio, save logic and controls are unchanged.
