@@ -45,3 +45,5 @@
 - 2026-12-10 - Prepared a private-key ARM64 AAB and a previous-certificate development APK so installed test progress can be retained. Store draft/screenshots are Editor previews; real ads, two-phone FPS and Profiler evidence are not claimed before testing.
 
 - 2026-12-10 - At the student's request, used the new cover illustration for MainMenu. Kept separate PLAY/QUIT callbacks and translations, used aspect-preserving fit to retain the title, and verified real PLAY navigation before rebuilding.
+
+- 2026-12-10 - Replaced the launcher artwork at the student's request and assigned it to Android adaptive, round and legacy icon slots. Built a development APK and verified its icon resources, six scenes, ZIP integrity and matching previous signing certificate.
