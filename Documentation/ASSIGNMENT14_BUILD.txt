@@ -3,6 +3,6 @@ APK v2 signature: PASS; matches Assignment13 and baseline.
 ZIP integrity, six scenes, ARM64 IL2CPP, native Google ads DEX, test app ID: PASS.
 Version: 1.3/code 4. Final project pooling ON. Existing save restored byte for byte.
 
-MountainAdventure-Assignment14-15.aab | 54028565 bytes | SHA256 36d1f65417972cd9feaeae0abf8e46e3b0ac03a80e545171164ce415ef0447bf
-MountainAdventure-Assignment14-15.apk | 66189276 bytes | SHA256 eacf550513ace6b56f9bdbb0c101a4867da44385817183183e981a34427f82c9
-ProfilerBaseline-PoolingOFF.apk | 66189260 bytes | SHA256 77c0edd8d8d883c3be653bff78e477d802a0198039ee218ddf131832c2bdd381
+MountainAdventure-Assignment14-15.aab | 55179558 bytes | SHA256 f54dc1a103a3185f1f83cdc0cb9e06a7665e159893bdb97ca2e9a16673c521e2
+MountainAdventure-Assignment14-15.apk | 67215484 bytes | SHA256 b58def824401417cf2777aa3efbe7ce59105155c2585c20c9423a49509cc3234
+ProfilerBaseline-PoolingOFF.apk | 67215496 bytes | SHA256 02c2119aa96d21a37f7944974a45eaa99bf59a31dba1b8d8b7c154a73b515fc2

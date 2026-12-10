@@ -1,0 +1,6 @@
+New cover assigned to MainMenu with preserved aspect ratio.
+PLAY and QUIT remain independent localized UI buttons with original callbacks.
+Real PLAY navigation opens level selection.
+EN/RU/KZ menu camera renders checked.
+New cover confirmed inside AAB, main APK and comparison APK.
+Gameplay scenes, audio and save logic unchanged.
